@@ -3,34 +3,35 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#76618e">
-<title>Stranger Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stranger chat</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: linear-gradient(135deg,#e9e7ff,#e8f4ff,#f8eafa);
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#eee9f7,#e3edf8,#f5eaf0);
-  color: #34313d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  color: #343343;
 }
 
 .app {
   width: 100%;
-  max-width: 450px;
+  max-width: 440px;
+  min-height: 580px;
   background: white;
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: 0 12px 40px #00000012;
+  border-radius: 23px;
+  padding: 23px;
+  box-shadow: 0 15px 45px #7773a51c;
 }
 
 header {
@@ -38,130 +39,160 @@ header {
   margin-bottom: 25px;
 }
 
-h1 {
-  font-size: 28px;
-  margin: 0;
+header h1 {
+  font-size: 27px;
+  color: #7771b5;
   letter-spacing: -1px;
 }
 
-.subtitle {
+header p {
   color: #999;
-  font-size: 13px;
+  font-size: 12px;
+  margin-top: 7px;
 }
 
-.status {
-  background: #f5f3f8;
-  padding: 14px;
+.notice {
+  background: #f5f3ff;
   border-radius: 12px;
-  text-align: center;
-  font-size: 13px;
-  margin-bottom: 18px;
+  padding: 12px;
+  color: #77719d;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #e8e5f0;
+  border-radius: 12px;
+  padding: 14px;
+  outline: none;
+  font-size: 14px;
+  background: #fcfbff;
+}
+
+input:focus {
+  border-color: #9992d6;
 }
 
 button {
   border: none;
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 13px;
+  font-size: 12px;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 14px;
 }
 
 .primary {
-  background: #76618e;
-  color: white;
   width: 100%;
-  font-weight: bold;
+  background: #8982ca;
+  color: white;
+  margin-top: 12px;
 }
 
 .secondary {
-  background: #eeeaf3;
-  color: #665574;
+  background: #efedff;
+  color: #6d68a8;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.danger {
+  background: #fff0f0;
+  color: #c15f69;
 }
 
-#chat {
+#chatScreen {
   display: none;
+}
+
+.status {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  margin: 16px 0;
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 12px;
 }
 
 .messages {
   height: 330px;
-  overflow-y: auto;
-  background: #f8f7fa;
-  border-radius: 14px;
+  background: #faf9ff;
+  border: 1px solid #f0edf7;
+  border-radius: 15px;
   padding: 13px;
-  margin: 15px 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.message {
-  padding: 11px 14px;
+.bubble {
+  max-width: 82%;
+  background: #eeecff;
+  padding: 11px 13px;
   border-radius: 13px;
-  margin: 8px 0;
-  max-width: 85%;
+  align-self: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
-  font-size: 14px;
 }
 
-.mine {
-  background: #e6ddf1;
-  margin-left: auto;
+.bubble.mine {
+  background: #e8f3ff;
+  align-self: flex-end;
 }
 
-.theirs {
-  background: #e9e9ee;
+.bubble small {
+  display: block;
+  font-size: 10px;
+  color: #888;
+  margin-bottom: 4px;
 }
 
-.system {
-  text-align: center;
-  font-size: 12px;
-  color: #999;
-  margin: 12px 0;
-}
-
-form {
+.sendArea {
   display: flex;
   gap: 8px;
+  margin-top: 12px;
 }
 
-input {
+.sendArea input {
   min-width: 0;
-  flex: 1;
-  border: 1px solid #e5e1e9;
-  border-radius: 12px;
-  padding: 12px;
-  outline: none;
 }
 
-form button {
-  background: #76618e;
+.sendArea button {
+  background: #8982ca;
   color: white;
 }
 
-.actions {
+.controls {
   display: flex;
   gap: 7px;
   margin-top: 12px;
 }
 
-.actions button {
+.controls button {
   flex: 1;
+  padding: 11px 5px;
 }
 
 .footer {
   text-align: center;
   color: #aaa;
-  font-size: 11px;
+  font-size: 10px;
   margin-top: 20px;
-}
-
-#notice {
-  color: #76618e;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 12px;
 }
 
 </style>
@@ -171,151 +202,143 @@ form button {
 
 <div class="app">
 
-  <header>
-    <h1>stranger chat</h1>
-    <p class="subtitle">meet someone new, anonymously.</p>
-  </header>
+<header>
+  <h1>stranger chat</h1>
+  <p>meet someone new, one conversation at a time.</p>
+</header>
 
-  <div class="status" id="status">
-    ● Ready to meet someone?
+<div class="notice">
+  Protect your privacy. Don't share your address, school,
+  phone number, passwords, or other personal information.
+  You can leave or report a conversation anytime.
+</div>
+
+<section id="homeScreen">
+
+  <label for="nickname">your nickname</label>
+
+  <input
+    id="nickname"
+    maxlength="20"
+    placeholder="enter a nickname..."
+  >
+
+  <button class="primary" onclick="enterChat()">
+    continue
+  </button>
+
+</section>
+
+<section id="chatScreen">
+
+  <div class="chatHeader">
+    <span id="userLabel"></span>
+    <span>private room preview</span>
   </div>
 
-  <section id="home">
+  <div class="messages" id="messages">
 
-    <button class="primary" id="findBtn" onclick="startChat()">
-      Find a stranger
-    </button>
-
-    <p class="footer">
-      Be respectful. Never share personal information.
-    </p>
-
-  </section>
-
-  <section id="chat">
-
-    <div class="messages" id="messages" aria-live="polite">
-      <p class="system">Waiting for another person...</p>
+    <div class="bubble">
+      <small>system</small>
+      welcome! this is a preview of your private chat interface.
     </div>
 
-    <form id="messageForm" onsubmit="sendMessage(event)">
-      <input
-        id="message"
-        placeholder="Type a message..."
-        maxlength="1000"
-        autocomplete="off"
-      >
-      <button type="submit">Send</button>
-    </form>
-
-    <div class="actions">
-      <button class="secondary" onclick="nextChat()">Next</button>
-      <button class="secondary" onclick="endChat()">Leave</button>
-      <button class="secondary" onclick="reportChat()">Report</button>
-    </div>
-
-    <div id="notice"></div>
-
-  </section>
-
-  <div class="footer">
-    Stranger Chat · Connect with strangers
   </div>
+
+  <div class="sendArea">
+
+    <input
+      id="message"
+      placeholder="type a message..."
+      maxlength="500"
+      onkeydown="if(event.key==='Enter') sendMessage()"
+    >
+
+    <button onclick="sendMessage()">send</button>
+
+  </div>
+
+  <div class="controls">
+    <button class="secondary" onclick="nextChat()">next</button>
+    <button class="danger" onclick="leaveChat()">leave</button>
+    <button class="secondary" onclick="reportChat()">report</button>
+    <button class="danger" onclick="blockChat()">block</button>
+  </div>
+
+</section>
+
+<div class="footer">
+  stay respectful. stay safe.
+</div>
 
 </div>
 
 <script>
-"use strict";
+let nickname = "";
 
-// Basic interface functions.
-// Real matching and messaging will be connected to Supabase later.
+function enterChat() {
+  const field = document.getElementById("nickname");
+  nickname = field.value.trim();
 
-let isSearching = false;
-
-function setStatus(text) {
-  document.getElementById("status").textContent = text;
-}
-
-function addSystemMessage(text) {
-  const box = document.getElementById("messages");
-  const item = document.createElement("p");
-
-  item.className = "system";
-  item.textContent = text;
-
-  box.appendChild(item);
-  box.scrollTop = box.scrollHeight;
-}
-
-function startChat() {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("chat").style.display = "block";
-
-  document.getElementById("messages").innerHTML = "";
-  document.getElementById("notice").textContent = "";
-
-  isSearching = true;
-  setStatus("● Searching for a stranger...");
-
-  addSystemMessage(
-    "Waiting for another visitor. Real matching is not connected yet."
-  );
-}
-
-function sendMessage(event) {
-  event.preventDefault();
-
-  const input = document.getElementById("message");
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  if (isSearching) {
-    document.getElementById("notice").textContent =
-      "You are not connected to a stranger yet.";
+  if (!nickname) {
+    alert("Please enter a nickname.");
     return;
   }
 
-  const box = document.getElementById("messages");
-  const msg = document.createElement("div");
+  document.getElementById("homeScreen").style.display = "none";
+  document.getElementById("chatScreen").style.display = "block";
 
-  msg.className = "message mine";
-  msg.textContent = value;
+  document.getElementById("userLabel").textContent =
+    "you: " + nickname;
+}
 
-  box.appendChild(msg);
+function sendMessage() {
+  const field = document.getElementById("message");
+  const text = field.value.trim();
 
-  input.value = "";
-  box.scrollTop = box.scrollHeight;
+  if (!text) return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble mine";
+
+  const name = document.createElement("small");
+  name.textContent = "you";
+
+  const content = document.createElement("div");
+  content.textContent = text;
+
+  bubble.appendChild(name);
+  bubble.appendChild(content);
+
+  document.getElementById("messages").appendChild(bubble);
+
+  field.value = "";
+
+  const messages = document.getElementById("messages");
+  messages.scrollTop = messages.scrollHeight;
 }
 
 function nextChat() {
-  if (!isSearching) {
-    startChat();
-    return;
-  }
-
-  document.getElementById("messages").innerHTML = "";
-  document.getElementById("notice").textContent = "";
-
-  addSystemMessage("Searching for another visitor...");
-  setStatus("● Searching...");
+  alert("Matchmaking is not connected yet.");
 }
 
-function endChat() {
-  isSearching = false;
+function leaveChat() {
+  if (!confirm("Leave this chat?")) return;
 
-  document.getElementById("chat").style.display = "none";
-  document.getElementById("home").style.display = "block";
-
+  document.getElementById("chatScreen").style.display = "none";
+  document.getElementById("homeScreen").style.display = "block";
   document.getElementById("messages").innerHTML = "";
-  document.getElementById("message").value = "";
-
-  setStatus("● Ready to meet someone?");
 }
 
 function reportChat() {
-  document.getElementById("notice").textContent =
-    "The reporting system will be connected before public launch.";
+  alert("Reporting will be connected to the secure backend.");
+}
+
+function blockChat() {
+  if (confirm("Block this person?")) {
+    alert("Blocking will be connected to the secure backend.");
+    leaveChat();
+  }
 }
 </script>
 

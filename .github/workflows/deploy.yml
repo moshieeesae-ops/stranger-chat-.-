@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "supabase/functions/chat-backend/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 jobs:
@@ -12,20 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install Supabase CLI
-        run: |
-          npm install --global supabase@2
-          supabase --version
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Deploy chat backend
-        run: supabase functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes
+        run: npx --yes supabase@latest functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          

@@ -12,13 +12,14 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Supabase CLI
-        run: npm install -g supabase
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: ^2
 
       - name: Deploy chat backend
         run: supabase functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes

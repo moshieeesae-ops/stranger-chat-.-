@@ -18,10 +18,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Install Supabase CLI
-        run: |
-          npm install --global supabase@2
-          supabase --version
+        run: npm install --global supabase@2
+
+      - name: Check CLI version
+        run: supabase --version
 
       - name: Deploy chat backend
         run: supabase functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes

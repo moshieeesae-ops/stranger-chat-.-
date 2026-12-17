@@ -9,15 +9,23 @@ on:
       - "supabase/functions/chat-backend/**"
       - ".github/workflows/deploy.yml"
 
+  workflow_dispatch:
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: ^2
+
       - name: Deploy chat backend
-        run: npx --yes supabase@latest functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes
+        run: supabase functions deploy chat-backend --project-ref ttxvjhalzbkdrztfwplt --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           
